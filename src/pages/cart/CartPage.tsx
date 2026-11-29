@@ -42,10 +42,10 @@ const CartPage = () => {
       <img
         src={src}
         alt={alt}
-        className="w-full sm:w-28 h-28 object-cover rounded-lg transition-transform duration-700 ease-out"
+        className="h-full w-full rounded-lg bg-white p-2 object-contain transition-transform duration-300 sm:p-1"
         style={{
           transformOrigin,
-          transform: isZoomed ? 'scale(1.6)' : 'scale(1)',
+          transform: isZoomed ? 'scale(1.15)' : 'scale(1)',
         }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -158,7 +158,10 @@ const CartPage = () => {
                   className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 flex flex-col sm:flex-row gap-4"
                 >
                   {/* Image */}
-                  <Link to={`/products/${item.product._id}`} className="shrink-0 overflow-hidden rounded-lg">
+                  <Link
+                    to={`/products/${item.product._id}`}
+                    className="block aspect-[16/9] w-full shrink-0 overflow-hidden rounded-lg bg-white sm:aspect-square sm:w-28"
+                  >
                     <ZoomImage src={imageUrl} alt={item.product.title} />
                   </Link>
 

@@ -116,7 +116,7 @@ const CheckoutPage = () => {
                       {...register('fullName')}
                       type="text"
                       className={`w-full px-3 py-2 border ${errors.fullName ? 'border-red-500' : 'border-gray-300'
-                        } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500`}
+                        } rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500`}
                       placeholder="Enter your full name"
                     />
                     {errors.fullName && (
@@ -132,7 +132,7 @@ const CheckoutPage = () => {
                       {...register('email')}
                       type="email"
                       className={`w-full px-3 py-2 border ${errors.email ? 'border-red-500' : 'border-gray-300'
-                        } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500`}
+                        } rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500`}
                       placeholder="Enter your email"
                     />
                     {errors.email && (
@@ -148,7 +148,7 @@ const CheckoutPage = () => {
                       {...register('phone')}
                       type="tel"
                       className={`w-full px-3 py-2 border ${errors.phone ? 'border-red-500' : 'border-gray-300'
-                        } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500`}
+                        } rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500`}
                       placeholder="Enter your phone number"
                     />
                     {errors.phone && (
@@ -164,7 +164,7 @@ const CheckoutPage = () => {
                       {...register('country')}
                       type="text"
                       className={`w-full px-3 py-2 border ${errors.country ? 'border-red-500' : 'border-gray-300'
-                        } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500`}
+                        } rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500`}
                       placeholder="Pakistan"
                     />
                     {errors.country && (
@@ -182,7 +182,7 @@ const CheckoutPage = () => {
                       {...register('city')}
                       type="text"
                       className={`w-full px-3 py-2 border ${errors.city ? 'border-red-500' : 'border-gray-300'
-                        } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500`}
+                        } rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500`}
                       placeholder="New York"
                     />
                     {errors.city && (
@@ -198,7 +198,7 @@ const CheckoutPage = () => {
                       {...register('state')}
                       type="text"
                       className={`w-full px-3 py-2 border ${errors.state ? 'border-red-500' : 'border-gray-300'
-                        } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500`}
+                        } rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500`}
                       placeholder="NY"
                     />
                     {errors.state && (
@@ -214,7 +214,7 @@ const CheckoutPage = () => {
                       {...register('address')}
                       type="text"
                       className={`w-full px-3 py-2 border ${errors.address ? 'border-red-500' : 'border-gray-300'
-                        } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500`}
+                        } rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500`}
                       placeholder="Enter your address"
                     />
                     {errors.address && (
@@ -230,7 +230,7 @@ const CheckoutPage = () => {
                       {...register('zipCode')}
                       type="text"
                       className={`w-full px-3 py-2 border ${errors.zipCode ? 'border-red-500' : 'border-gray-300'
-                        } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500`}
+                        } rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500`}
                       placeholder="10001"
                     />
                     {errors.zipCode && (
@@ -312,11 +312,11 @@ const CheckoutPage = () => {
                     const imageUrl = getImageUrl(item.product.images?.[0]);
 
                     return (
-                      <div key={item._id} className="flex space-x-3">
+                      <div key={item._id} className="flex items-center gap-3">
                         <img
                           src={imageUrl}
                           alt={item.product.title}
-                          className="w-16 h-16 object-cover rounded"
+                          className="h-20 w-20 shrink-0 rounded-lg bg-white p-1.5 object-contain sm:h-24 sm:w-24"
                           onError={(e) => {
                             e.currentTarget.src = 'https://placehold.co/80x80?text=No+Img';
                           }}
