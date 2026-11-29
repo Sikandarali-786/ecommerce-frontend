@@ -26,7 +26,7 @@ export const useCart = () => {
 /**
  * Hook to add item to cart
  */
-export const useAddToCart = () => {
+export const useAddToCart = (redirectTo = '/cart') => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
@@ -42,7 +42,7 @@ export const useAddToCart = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: cartKeys.detail() });
       toast.success('Item added to cart');
-      navigate('/cart');
+      navigate(redirectTo);
     },
     onError: (error: any) => {
       if (error.message !== 'Not authenticated') {

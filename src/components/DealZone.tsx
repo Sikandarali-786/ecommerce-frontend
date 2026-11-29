@@ -52,6 +52,24 @@ const deals = [
 const DealZone = () => {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 py-20 px-4 sm:px-6 lg:px-8">
+      <style>{`
+        @keyframes deal-marquee {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .deal-marquee {
+          animation: deal-marquee 32s linear infinite;
+        }
+        .deal-marquee:hover {
+          animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .deal-marquee {
+            animation: none;
+          }
+        }
+      `}</style>
+
       {/* Background Decorative Elements */}
       <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-red-500/5 blur-3xl" />
       <div className="absolute -right-20 -bottom-20 h-72 w-72 rounded-full bg-[#10354a]/5 blur-3xl" />
@@ -72,56 +90,62 @@ const DealZone = () => {
           <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-[#10354a] to-[#cf531f]" />
         </div>
 
-        {/* Deals Cards Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {deals.map((deal) => {
-            const Icon = deal.icon;
-            return (
-              <Link
-                key={deal.title}
-                to={deal.link}
-                className={`group relative flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-7 shadow-sm hover:shadow-2xl ${deal.shadowColor} transition-all duration-300 hover:-translate-y-2 overflow-hidden`}
-              >
-                {/* Top Accent Line */}
-                <div className={`absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${deal.accentGradient}`} />
+        {/* Auto-scrolling deal cards */}
+        <div className="overflow-hidden">
+          <div className="deal-marquee flex w-max">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex shrink-0 gap-6 pr-6">
+                {deals.map((deal) => {
+                  const Icon = deal.icon;
+                  return (
+                    <Link
+                      key={deal.title}
+                      to={deal.link}
+                      className={`group relative flex w-[calc(100vw-2rem)] shrink-0 flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl sm:w-[320px] lg:w-[280px] ${deal.shadowColor}`}
+                    >
+                      {/* Top Accent Line */}
+                      <div className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${deal.accentGradient}`} />
 
-                <div>
-                  {/* Header Row: Icon + Badge */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className={`w-13 h-13 rounded-2xl bg-gradient-to-br ${deal.accentGradient} text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300`}>
-                      <Icon size={24} />
-                    </div>
-                    <span className={`text-[11px] font-bold tracking-wider px-3 py-1 rounded-full border ${deal.badgeColor}`}>
-                      {deal.badge}
-                    </span>
-                  </div>
+                      <div>
+                        {/* Header Row: Icon + Badge */}
+                        <div className="mb-6 flex items-center justify-between">
+                          <div className={`flex h-13 w-13 items-center justify-center rounded-2xl bg-gradient-to-br ${deal.accentGradient} text-white shadow-md transition-transform duration-300 group-hover:scale-110`}>
+                            <Icon size={24} />
+                          </div>
+                          <span className={`rounded-full border px-3 py-1 text-[11px] font-bold tracking-wider ${deal.badgeColor}`}>
+                            {deal.badge}
+                          </span>
+                        </div>
 
-                  {/* Discount / Value */}
-                  <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight group-hover:text-[#8B0000] transition-colors">
-                    {deal.discount}
-                  </h3>
+                        {/* Discount / Value */}
+                        <h3 className="text-2xl font-extrabold tracking-tight text-slate-900 transition-colors group-hover:text-[#8B0000]">
+                          {deal.discount}
+                        </h3>
 
-                  {/* Subtitle */}
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mt-1 mb-3">
-                    {deal.title}
-                  </p>
+                        {/* Subtitle */}
+                        <p className="mb-3 mt-1 text-xs font-bold uppercase tracking-wider text-slate-400">
+                          {deal.title}
+                        </p>
 
-                  {/* Description */}
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {deal.description}
-                  </p>
-                </div>
+                        {/* Description */}
+                        <p className="text-sm leading-relaxed text-slate-600">
+                          {deal.description}
+                        </p>
+                      </div>
 
-                {/* Footer Action Link */}
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#10354a] group-hover:text-[#8B0000] transition-colors">
-                  <span>Shop Now</span>
-                  <div className="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-red-50 flex items-center justify-center transition-colors">
-                    <FiArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+                      {/* Footer Action Link */}
+                      <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-bold text-[#10354a] transition-colors group-hover:text-[#8B0000]">
+                        <span>Shop Now</span>
+                        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 transition-colors group-hover:bg-red-50">
+                          <FiArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Bottom CTA Button */}

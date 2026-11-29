@@ -2,7 +2,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   FiShoppingCart, FiLogOut, FiMenu, FiX, FiHeart,
   FiPackage, FiChevronDown, FiSettings, FiSearch, FiUser, FiMapPin,
-  FiStar, FiShield, FiTruck,
+  FiStar, FiShield, FiTruck, FiPhone, FiMail,
 } from 'react-icons/fi';
 import { FaFire, FaRocket, FaHeart } from 'react-icons/fa';
 import { MdAdminPanelSettings } from 'react-icons/md';
@@ -11,6 +11,7 @@ import { isAuthenticated, isAdmin, logout, getUser } from '../utils/auth';
 import { useCart } from '../hooks/useCart';
 import { useCategories } from '../hooks/useCategories';
 import logoImg from '../assets/images/logo-afzal-bikerz.png';
+import mobileLogoImg from '../assets/images/mobile-logo.png';
 
 const ANNOUNCEMENT_ITEMS: { icon: ReactNode; label: string }[] = [
   { icon: <FaHeart className="text-red-300" size={13} />, label: 'Trusted Reviews' },
@@ -25,6 +26,7 @@ const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [mobileMenuTab, setMobileMenuTab] = useState<'menu' | 'categories'>('menu');
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -131,7 +133,7 @@ const Navbar = () => {
     <header className="sticky top-0 z-50 shadow-md">
       {/* ── Scrolling announcement ticker ─────────────────────────────── */}
       <div
-        className="bg-[#8B0000] text-white overflow-hidden select-none"
+        className="block bg-[#8B0000] text-white overflow-hidden select-none"
         aria-label="Store highlights"
       >
         <div className="announce-marquee py-2 sm:py-2.5">
@@ -155,19 +157,30 @@ const Navbar = () => {
 
       {/* ── Top info bar ──────────────────────────────────────────────── */}
       <div className="bg-linear-to-r from-[#10354a] to-[#cf531f] text-white text-sm">
-        <div className="mx-auto flex flex-row items-center justify-between gap-3 px-4 py-3 lg:px-6 xl:px-8">
+        <div className="relative mx-auto flex h-[64px] items-center justify-between px-3 md:h-auto md:px-6 md:py-3 lg:px-6 xl:px-8">
+          <button
+            type="button"
+            onClick={() => setIsMobileOpen(v => !v)}
+            className="flex h-10 w-10 items-center justify-center text-white md:hidden"
+            aria-label="Toggle menu"
+          >
+            {isMobileOpen ? <FiX size={28} /> : <FiMenu size={28} />}
+          </button>
 
-          {/* Logo & Search input container — always flex-row */}
-          <div className="flex flex-row items-center gap-2 sm:gap-3 w-full md:w-auto flex-1 min-w-0">
-            <Link to="/" className="flex items-center shrink-0">
-              <img
-                src={logoImg}
-                alt="Afzal Bikerz Store"
-                className="h-10 sm:h-14 md:h-16 w-auto object-contain rounded-sm"
-              />
-            </Link>
+          <Link to="/" className="absolute left-1/2 flex -translate-x-1/2 items-center md:static md:translate-x-0">
+            <img
+              src={logoImg}
+              alt="Afzal Bikerz Store"
+              className="hidden h-16 w-auto object-contain rounded-sm md:block"
+            />
+            <img
+              src={mobileLogoImg}
+              alt="Afzal Bikerz Store"
+              className="h-14 w-auto object-contain md:hidden"
+            />
+          </Link>
 
-            {/* Location button (Hidden on mobile) */}
+          <div className="hidden md:flex md:flex-1 md:items-center md:gap-3">
             <button
               type="button"
               onClick={openLocationModal}
@@ -177,20 +190,19 @@ const Navbar = () => {
               {locationLabel}
             </button>
 
-            {/* Search Input */}
             <form onSubmit={handleSearch} className="relative w-full flex-1 min-w-0">
               <input
                 type="text"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Search for products..."
-                className="w-full rounded-full border border-white/30 bg-white px-4 py-2 sm:py-3 pr-10 sm:pr-20 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#8B0000] focus:outline-none focus:ring-1 focus:ring-[#8B0000]"
+                className="w-full rounded-full border border-white/30 bg-white px-4 py-2 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#8B0000] focus:outline-none focus:ring-1 focus:ring-[#8B0000] sm:py-3 sm:pr-20"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={handleClearSearch}
-                  className="absolute right-9 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 cursor-pointer"
+                  className="absolute right-9 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700"
                   title="Clear search"
                 >
                   <FiX size={14} />
@@ -198,25 +210,78 @@ const Navbar = () => {
               )}
               <button
                 type="submit"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-[#8B0000] p-1.5 sm:p-2 text-white hover:bg-[#7a0f07] transition-colors cursor-pointer"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-[#8B0000] p-1.5 text-white transition-colors hover:bg-[#7a0f07] sm:p-2"
               >
                 <FiSearch size={16} />
               </button>
             </form>
           </div>
 
-          {/* Pakistan #1 store badge — hidden on mobile, visible on md+ */}
-          <div className="hidden md:flex items-center gap-2 shrink-0">
-            <div className="rounded-full bg-[#f97316] px-3.5 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs md:text-sm font-semibold uppercase tracking-[0.1em] text-white shadow-sm text-center">
+          <div className="hidden md:flex shrink-0 items-center">
+            <div className="rounded-full bg-[#f97316] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-white shadow-sm text-center sm:px-4 sm:py-2 sm:text-xs md:text-sm">
               Pakistan's #1 Motorcycle Parts Store
             </div>
           </div>
 
+          <div className="ml-auto flex items-center gap-1 md:hidden">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(v => !v)}
+              className="flex h-10 w-10 items-center justify-center text-white"
+              aria-label="Search"
+            >
+              <FiSearch size={24} />
+            </button>
+            {showCustomerActions && (
+              authenticated ? (
+                <Link to="/cart" className="relative flex h-10 w-10 items-center justify-center text-white" aria-label="Cart">
+                  <FiShoppingCart size={24} />
+                  {cartCount > 0 && (
+                    <span className="absolute right-0 top-0 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#cf531f] px-1 text-[9px] font-bold leading-none text-white">
+                      {cartCount > 99 ? '99+' : cartCount}
+                    </span>
+                  )}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => goToLogin('/cart')}
+                  className="flex h-10 w-10 items-center justify-center text-white"
+                  aria-label="Cart"
+                >
+                  <FiShoppingCart size={24} />
+                </button>
+              )
+            )}
+          </div>
         </div>
+
+        {searchOpen && (
+          <div className="bg-linear-to-r from-[#10354a] to-[#cf531f] px-4 py-3 md:hidden">
+            <form onSubmit={handleSearch} className="relative">
+              <input
+                ref={searchRef}
+                type="text"
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                placeholder="Search for products..."
+                className="w-full rounded-full border border-white/30 bg-white py-3 pl-4 pr-20 text-sm text-slate-900 focus:outline-none"
+              />
+              {searchQuery && (
+                <button type="button" onClick={handleClearSearch} className="absolute right-11 top-1/2 -translate-y-1/2 p-1 text-slate-400" aria-label="Clear search">
+                  <FiX size={16} />
+                </button>
+              )}
+              <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-[#cf531f] p-2 text-white" aria-label="Submit search">
+                <FiSearch size={18} />
+              </button>
+            </form>
+          </div>
+        )}
       </div>
 
       {/* ── Main navbar ───────────────────────────────────────────────── */}
-      <div className="bg-white border-b border-slate-200">
+      <div className="hidden bg-white border-b border-slate-200 md:block">
         <nav className="w-full px-4 sm:px-6 lg:px-14">
           <div className="flex items-center justify-between h-17.5">
             {/* ── Desktop nav: dynamic categories ───────────────────── */}
@@ -505,155 +570,87 @@ const Navbar = () => {
 
       {/* ── Mobile menu ───────────────────────────────────────────────── */}
       {isMobileOpen && (
-        <div className="md:hidden bg-white border-t border-slate-200 py-3 space-y-1 shadow-lg">
-
-          {/* Pakistan #1 badge — shown in mobile menu */}
-          <div className="px-4 pb-3">
-            <div className="rounded-full bg-[#f97316] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-white shadow-sm text-center">
-              Pakistan's #1 Motorcycle Parts Store
-            </div>
-          </div>
-
-          {/* Mobile search */}
-          <div className="px-4 mb-3">
-            <form onSubmit={handleSearch} className="relative">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                placeholder="Search for products..."
-                className="w-full rounded-full border border-slate-200 bg-white px-4 py-3 pr-20 text-sm focus:border-[#8B0000] focus:outline-none focus:ring-1 focus:ring-[#8B0000]"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={handleClearSearch}
-                  className="absolute right-11 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 cursor-pointer"
-                  title="Clear search"
-                >
-                  <FiX size={16} />
-                </button>
-              )}
+        <div className="fixed inset-0 z-[70] md:hidden">
+          <button
+            type="button"
+            aria-label="Close menu"
+            className="absolute inset-0 bg-black/35"
+            onClick={() => setIsMobileOpen(false)}
+          />
+          <aside className="absolute bottom-0 left-0 top-0 flex w-[88%] max-w-[420px] flex-col bg-white shadow-2xl">
+            <div className="grid grid-cols-2 border-b border-slate-200">
               <button
-                type="submit"
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-[#8B0000] p-2 text-white hover:bg-[#7a0f07] transition-colors cursor-pointer"
+                type="button"
+                onClick={() => setMobileMenuTab('menu')}
+                className={`py-5 text-sm font-bold uppercase tracking-wide ${mobileMenuTab === 'menu' ? 'border-b-2 border-[#c84b22] text-slate-900' : 'text-slate-500'}`}
               >
-                <FiSearch size={18} />
+                Menu
               </button>
-            </form>
-          </div>
-
-          {/* Dynamic category links in mobile */}
-          {categories.map(cat => {
-            const isActivecat = activeCategorySlug === cat.slug
-              && location.pathname.startsWith('/products');
-            return (
-              <Link
-                key={cat._id}
-                to={`/products?category=${encodeURIComponent(cat.slug)}`}
-                className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium transition-colors ${isActivecat
-                  ? 'text-[#8B0000] bg-red-50'
-                  : 'text-slate-700 hover:bg-slate-50'
-                  }`}
+              <button
+                type="button"
+                onClick={() => setMobileMenuTab('categories')}
+                className={`py-5 text-sm font-bold uppercase tracking-wide ${mobileMenuTab === 'categories' ? 'border-b-2 border-[#c84b22] text-slate-900' : 'text-slate-500'}`}
               >
-                {cat.name}
-              </Link>
-            );
-          })}
+                Categories
+              </button>
+            </div>
 
-          {/* All products link */}
-          <Link
-            to="/products"
-            className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium transition-colors border-t border-slate-100 mt-1 pt-3 ${location.pathname === '/products' && !activeCategorySlug
-              ? 'text-[#8B0000] bg-red-50'
-              : 'text-slate-700 hover:bg-slate-50'
-              }`}
-          >
-            All Products
-          </Link>
+            <button
+              type="button"
+              onClick={() => setIsMobileOpen(false)}
+              className="absolute -right-10 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 text-white"
+              aria-label="Close menu"
+            >
+              <FiX size={24} />
+            </button>
 
-          <div className="border-t border-slate-100 pt-2 mt-2">
-            {authenticated ? (
-              <>
-                {showCustomerActions && (
-                  <>
-                    <Link to="/wishlist" className="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 cursor-pointer">
-                      <FiHeart size={17} /> Wishlist
-                    </Link>
-                    <Link to="/orders" className="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 cursor-pointer">
-                      <FiPackage size={17} /> My Orders
-                    </Link>
-                    <Link to="/cart" className="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 cursor-pointer">
-                      <FiShoppingCart size={17} /> Cart
-                    </Link>
-                  </>
-                )}
-                {admin && (
-                  <Link to="/admin" className="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 cursor-pointer">
-                    <MdAdminPanelSettings size={17} /> Admin Panel
-                  </Link>
-                )}
-                <div className="px-4 py-2 flex items-center gap-3 border-t border-slate-100 mt-1">
-                  <div className="w-8 h-8 rounded-full bg-linear-to-r from-[#10354a] to-[#cf531f] flex items-center justify-center text-white text-xs font-bold">
-                    {initials}
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900">{user?.name}</p>
-                    <p className="text-xs text-slate-500">{user?.email}</p>
-                  </div>
-                </div>
-                <button
-                  onClick={handleLogout}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 text-red-600 hover:bg-red-50 transition-colors text-sm font-medium cursor-pointer"
-                >
-                  <FiLogOut size={17} /> Logout
-                </button>
-              </>
-            ) : (
-              <div className="flex flex-col gap-2 px-4 pt-1">
-                {showCustomerActions && (
-                  <div className="grid grid-cols-3 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => goToLogin('/wishlist')}
-                      className="flex flex-col items-center justify-center gap-1 rounded-xl border border-slate-200 py-3 text-slate-700 hover:border-[#8B0000] hover:text-[#8B0000] hover:bg-red-50 transition-colors"
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              {mobileMenuTab === 'menu' ? (
+                <>
+                  {showCustomerActions && (
+                    <>
+                      <Link to="/wishlist" className="flex items-center gap-3 border-b border-slate-100 px-6 py-4 text-base text-slate-800">
+                        <FiHeart size={20} /> Wishlist
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearchOpen(true);
+                          setIsMobileOpen(false);
+                        }}
+                        className="flex w-full items-center gap-3 border-b border-slate-100 px-6 py-4 text-base text-slate-800"
+                      >
+                        <FiSearch size={20} /> Search
+                      </button>
+                    </>
+                  )}
+                  {showCustomerActions && (
+                    <div className="border-b border-slate-100 px-6 py-5">
+                      <p className="mb-3 text-base font-medium text-slate-800">Need help?</p>
+                      <a href="tel:+923048405899" className="flex items-center gap-2 text-sm text-slate-600">
+                        <FiPhone size={17} /> +923048405899
+                      </a>
+                      <a href="mailto:rehanqureshi@gmail.com" className="mt-2 flex items-center gap-2 text-sm text-slate-600">
+                        <FiMail size={17} /> rehanqureshi@gmail.com
+                      </a>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <>
+                  {categories.map(cat => (
+                    <Link
+                      key={cat._id}
+                      to={`/products?category=${encodeURIComponent(cat.slug)}`}
+                      className="block border-b border-slate-100 px-6 py-3.5 text-base text-slate-700"
                     >
-                      <FiHeart size={18} />
-                      <span className="text-[11px] font-medium">Wishlist</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => goToLogin('/orders')}
-                      className="flex flex-col items-center justify-center gap-1 rounded-xl border border-slate-200 py-3 text-slate-700 hover:border-[#8B0000] hover:text-[#8B0000] hover:bg-red-50 transition-colors"
-                    >
-                      <FiPackage size={18} />
-                      <span className="text-[11px] font-medium">Orders</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => goToLogin('/cart')}
-                      className="flex flex-col items-center justify-center gap-1 rounded-xl border border-slate-200 py-3 text-slate-700 hover:border-[#8B0000] hover:text-[#8B0000] hover:bg-red-50 transition-colors"
-                    >
-                      <FiShoppingCart size={18} />
-                      <span className="text-[11px] font-medium">Cart</span>
-                    </button>
-                  </div>
-                )}
-                <Link
-                  to="/login"
-                  className="w-full text-center py-2.5 rounded-lg text-sm font-semibold text-[#10354a] border border-[#10354a]/30 hover:bg-[#10354a]/5 transition-colors cursor-pointer"
-                >
-                  Login
-                </Link>
-                <Link
-                  to="/register"
-                  className="w-full text-center py-2.5 rounded-lg text-sm font-semibold text-white bg-linear-to-r from-[#10354a] to-[#cf531f] hover:opacity-90 transition-all cursor-pointer"
-                >
-                  Get Started
-                </Link>
-              </div>
-            )}
-          </div>
+                      {cat.name}
+                    </Link>
+                  ))}
+                </>
+              )}
+            </div>
+          </aside>
         </div>
       )}
 

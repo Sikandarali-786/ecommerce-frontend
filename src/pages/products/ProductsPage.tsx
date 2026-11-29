@@ -201,7 +201,7 @@ const ProductsPage = () => {
   const to   = pagination ? Math.min(currentPage * PAGE_SIZE, totalCount) : products.length;
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className={`min-h-screen py-8 ${filters.category ? 'bg-white' : 'bg-gray-50'}`}>
       <div className="w-full px-4 sm:px-6 lg:px-8">
 
         {/* ── Header ────────────────────────────────────────────────────── */}
@@ -239,9 +239,16 @@ const ProductsPage = () => {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              <div className={filters.category
+                ? 'grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3 lg:grid-cols-5'
+                : 'grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:grid-cols-4'}
+              >
                 {products.map((product: Product) => (
-                  <ProductCard key={product._id} product={product} />
+                  <ProductCard
+                    key={product._id}
+                    product={product}
+                    variant={filters.category ? 'catalog' : 'default'}
+                  />
                 ))}
               </div>
 

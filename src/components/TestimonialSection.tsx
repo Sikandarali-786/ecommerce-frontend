@@ -66,6 +66,24 @@ const TestimonialSection = () => {
 
   return (
     <section className="py-20 w-full px-4 sm:px-6 lg:px-12 bg-white">
+      <style>{`
+        @keyframes testimonial-marquee {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .testimonial-marquee {
+          animation: testimonial-marquee 32s linear infinite;
+        }
+        .testimonial-marquee:hover {
+          animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .testimonial-marquee {
+            animation: none;
+          }
+        }
+      `}</style>
+
       <div className="mx-auto max-w-7xl">
         <div className="text-center mb-12">
           <h2 className="text-2xl sm:text-3xl font-bold text-[#10354a] tracking-tight">
@@ -77,77 +95,78 @@ const TestimonialSection = () => {
         </div>
 
         {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-3">
             {[1, 2, 3].map((i) => (
               <div key={i} className="bg-gray-50 h-72 rounded-2xl animate-pulse" />
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {list.map((item) => {
-              const imgUrl = resolveProductImage(item);
-              return (
-                <div
-                  key={item._id || item.name}
-                  className="bg-white p-6 sm:p-8 flex flex-col items-center justify-between text-center shadow-[0_15px_35px_-10px_rgba(0,0,0,0.15)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_-8px_rgba(0,0,0,0.22)] rounded-2xl border border-slate-100 group relative"
-                >
-                  {/* Product Image Box */}
-                  {imgUrl ? (
-                    <div className="w-24 h-24 mb-4 rounded-xl overflow-hidden bg-slate-50 border border-slate-100 shadow-sm flex items-center justify-center p-2 group-hover:border-orange-200 transition-colors duration-300 shrink-0">
-                      <img
-                        src={imgUrl}
-                        alt={item.productTitle || 'Reviewed Product'}
-                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).style.display = 'none';
-                        }}
-                      />
-                    </div>
-                  ) : (
-                    <div className="w-24 h-24 mb-4 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-300 text-xs shrink-0">
-                      No Image
-                    </div>
-                  )}
+          <div className="mx-auto max-w-7xl overflow-hidden">
+            <div className="testimonial-marquee flex w-max">
+              {[0, 1].map((copy) => (
+                <div key={copy} className="flex shrink-0 gap-4 pr-4 sm:gap-6 sm:pr-6 md:gap-8 md:pr-8">
+                  {list.map((item) => {
+                    const imgUrl = resolveProductImage(item);
+                    return (
+                      <div
+                        key={`${copy}-${item._id || item.name}`}
+                        className="group relative flex w-[calc(100vw-2rem)] shrink-0 flex-col items-center justify-between rounded-2xl border border-slate-100 bg-white p-6 text-center shadow-[0_15px_35px_-10px_rgba(0,0,0,0.15)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_-8px_rgba(0,0,0,0.22)] sm:w-[320px] sm:p-8 md:w-[340px]"
+                      >
+                        {imgUrl ? (
+                          <div className="mb-4 flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-slate-50 p-2 shadow-sm transition-colors duration-300 group-hover:border-orange-200">
+                            <img
+                              src={imgUrl}
+                              alt={item.productTitle || 'Reviewed Product'}
+                              className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).style.display = 'none';
+                              }}
+                            />
+                          </div>
+                        ) : (
+                          <div className="mb-4 flex h-24 w-24 shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-slate-50 text-xs text-slate-300">
+                            No Image
+                          </div>
+                        )}
 
-                  {/* Product Title Badge */}
-                  {item.productTitle && (
-                    <div
-                      className="mb-3 px-3 py-1 bg-slate-100/90 rounded-full text-[12px] font-semibold text-[#10354a] max-w-[240px] truncate border border-slate-200/60"
-                      title={item.productTitle}
-                    >
-                      {item.productTitle}
-                    </div>
-                  )}
+                        {item.productTitle && (
+                          <div
+                            className="mb-3 max-w-[240px] truncate rounded-full border border-slate-200/60 bg-slate-100/90 px-3 py-1 text-[12px] font-semibold text-[#10354a]"
+                            title={item.productTitle}
+                          >
+                            {item.productTitle}
+                          </div>
+                        )}
 
-                  {/* Star rating */}
-                  <div className="flex items-center justify-center gap-1 text-[#ffc107] mb-4">
-                    {[...Array(item.rating)].map((_, i) => (
-                      <FaStar key={i} size={15} />
-                    ))}
-                  </div>
+                        <div className="mb-4 flex items-center justify-center gap-1 text-[#ffc107]">
+                          {[...Array(item.rating)].map((_, i) => (
+                            <FaStar key={i} size={15} />
+                          ))}
+                        </div>
 
-                  {/* Feedback message */}
-                  <p className="text-slate-700 text-sm leading-relaxed mb-6 font-normal max-w-xs italic flex-1">
-                    "{item.quote}"
-                  </p>
+                        <p className="mb-6 max-w-xs flex-1 text-sm font-normal italic leading-relaxed text-slate-700">
+                          "{item.quote}"
+                        </p>
 
-                  {/* Author name & verified badge */}
-                  <div className="mt-auto pt-4 border-t border-slate-100 w-full flex flex-col items-center gap-1">
-                    <p className="text-slate-900 font-bold text-sm tracking-wide flex items-center gap-1.5 justify-center">
-                      {item.name}
-                      {item.isReal && (
-                        <span
-                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full"
-                          title="Verified Customer Review"
-                        >
-                          <FaCheckCircle size={10} /> Verified
-                        </span>
-                      )}
-                    </p>
-                  </div>
+                        <div className="mt-auto flex w-full flex-col items-center gap-1 border-t border-slate-100 pt-4">
+                          <p className="flex items-center justify-center gap-1.5 text-sm font-bold tracking-wide text-slate-900">
+                            {item.name}
+                            {item.isReal && (
+                              <span
+                                className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-600"
+                                title="Verified Customer Review"
+                              >
+                                <FaCheckCircle size={10} /> Verified
+                              </span>
+                            )}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
-              );
-            })}
+              ))}
+            </div>
           </div>
         )}
       </div>

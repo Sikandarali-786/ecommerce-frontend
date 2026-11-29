@@ -1,11 +1,10 @@
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
   FiShoppingCart, FiArrowLeft, FiPackage, FiTag,
-  FiMinus, FiPlus, FiHeart,
+  FiAward, FiTruck, FiLock, FiHeadphones,
 } from 'react-icons/fi';
 import { useProduct, useProducts } from '../../hooks/useProducts';
 import { useAddToCart } from '../../hooks/useCart';
-import { useAddToWishlist, useRemoveFromWishlist, useIsInWishlist } from '../../hooks/useWishlist';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import ProductCard from '../../components/ProductCard';
 import Button from '../../components/Button';
@@ -23,9 +22,7 @@ const ProductDetailPage = () => {
   const { data: allProductsData } = useProducts();
 
   const addToCartMutation     = useAddToCart();
-  const addToWishlistMutation = useAddToWishlist();
-  const removeFromWishlistMutation = useRemoveFromWishlist();
-  const isInWishlist = useIsInWishlist(id!);
+  const buyNowMutation        = useAddToCart('/checkout');
   const admin = isAdmin();
 
   const [selectedImage, setSelectedImage] = useState(0);
@@ -86,12 +83,9 @@ const ProductDetailPage = () => {
     addToCartMutation.mutate({ productId: product._id, quantity });
   };
 
-  const handleToggleWishlist = () => {
-    if (isInWishlist) {
-      removeFromWishlistMutation.mutate(product._id);
-    } else {
-      addToWishlistMutation.mutate({ productId: product._id });
-    }
+  const handleBuyNow = () => {
+    if (!data?.product || product.stock === 0) return;
+    buyNowMutation.mutate({ productId: product._id, quantity });
   };
 
   /* ── Related products — same category, exclude current ─────────────────── */
@@ -125,17 +119,16 @@ const ProductDetailPage = () => {
         </Button>
 
         {/* ── Main product card ────────────────────────────────────────── */}
-        <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
 
             {/* ── Left: images ──────────────────────────────────────────── */}
-            <div className="p-6 lg:p-8 bg-gray-50 flex flex-col gap-4">
+            <div className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:p-7">
               {/* Main image */}
-              <div className="relative aspect-square rounded-xl overflow-hidden bg-white border border-gray-100">
+              <div className="relative aspect-square overflow-hidden rounded-2xl bg-white">
                 <img
                   src={images[selectedImage]}
                   alt={product.title}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out"
+                  className="h-full w-full object-contain transition-transform duration-700 ease-out"
                   style={{
                     transformOrigin: imageZoomOrigin,
                     transform: isImageZoomed ? 'scale(1.7)' : 'scale(1)',
@@ -179,34 +172,34 @@ const ProductDetailPage = () => {
             </div>
 
             {/* ── Right: info ───────────────────────────────────────────── */}
-            <div className="p-6 lg:p-8 flex flex-col">
+            <div className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
 
               {/* Category badge */}
               {category && (
-                <div className="flex items-center gap-2 mb-3">
-                  <FiTag size={14} className="text-blue-600" />
-                  <span className="text-sm font-semibold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full">
+                <div className="mb-3 flex items-center gap-2">
+                  <FiTag size={14} className="text-[#8B0000]" />
+                  <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-sm font-semibold text-[#8B0000]">
                     {category.name}
                   </span>
                 </div>
               )}
 
               {/* Title */}
-              <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight">
+              <h1 className="mb-4 text-3xl font-extrabold leading-tight text-slate-950 sm:text-4xl">
                 {product.title}
               </h1>
 
               {/* Price */}
-              <div className="flex items-baseline gap-3 mb-4 flex-wrap">
-                <span className="text-3xl font-bold text-gray-900">
+              <div className="mb-4 flex flex-wrap items-baseline gap-3">
+                <span className="text-3xl font-extrabold text-[#8B0000] sm:text-4xl">
                   PKR {product.price.toLocaleString()}
                 </span>
                 {product.originalPrice && product.originalPrice > product.price && (
                   <>
-                    <span className="text-lg font-medium text-gray-400 line-through">
+                    <span className="text-base font-medium text-gray-400 line-through">
                       PKR {product.originalPrice.toLocaleString()}
                     </span>
-                    <span className="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                    <span className="rounded-md bg-red-700 px-2.5 py-1 text-xs font-bold text-white">
                       {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF
                     </span>
                   </>
@@ -214,83 +207,109 @@ const ProductDetailPage = () => {
               </div>
 
               {/* Stock badge */}
-              <span className={`inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full text-sm font-semibold border mb-6 ${stockLabel.color}`}>
+              <span className={`mb-6 inline-flex items-center gap-1.5 self-start rounded-full border px-3 py-1 text-sm font-semibold ${stockLabel.color}`}>
                 <FiPackage size={14} />
                 {stockLabel.text}
               </span>
 
               {/* Description */}
-              <div className="mb-8">
-                <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">
+              <div className="mb-6">
+                <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-gray-500">
                   Description
                 </h2>
-                <p className="text-gray-700 leading-relaxed whitespace-pre-line text-sm">
+                <p className="whitespace-pre-line text-sm leading-relaxed text-gray-700">
                   {product.description}
                 </p>
               </div>
 
-              {/* Quantity selector */}
-              {product.stock > 0 && (
-                <div className="mb-6">
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Quantity
-                  </label>
-                  <div className="flex items-center gap-3">
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={handleDecrease}
-                      disabled={quantity <= 1}
-                      className="w-9 h-9 px-0!"
-                    >
-                      <FiMinus size={15} />
-                    </Button>
-                    <span className="w-12 text-center text-base font-bold text-gray-900">
-                      {quantity}
-                    </span>
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={handleIncrease}
-                      disabled={quantity >= maxQty}
-                      className="w-9 h-9 px-0!"
-                    >
-                      <FiPlus size={15} />
-                    </Button>
-                    <span className="text-sm text-gray-400">
-                      / {product.stock} available
-                    </span>
-                  </div>
-                </div>
-              )}
-
               {/* Actions */}
               {!admin ? (
-                <div className="mt-auto flex gap-3">
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    onClick={handleAddToCart}
-                    disabled={product.stock === 0}
-                    loading={addToCartMutation.isPending}
-                    leftIcon={<FiShoppingCart size={20} />}
-                    className="flex-1"
-                  >
-                    {product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
-                  </Button>
+                <div className="mt-auto border-t border-slate-200 pt-6">
+                  {product.stock > 0 && (
+                    <div className="mb-3">
+                      <label className="mb-2 block text-sm font-semibold text-gray-700">
+                        Quantity
+                      </label>
+                    </div>
+                  )}
+                  <div className="flex flex-col gap-3 sm:flex-row">
+                    <div className="flex shrink-0 overflow-hidden rounded-xl border border-slate-200">
+                      <button
+                        type="button"
+                        onClick={handleDecrease}
+                        disabled={quantity <= 1 || product.stock === 0}
+                        aria-label="Decrease quantity"
+                        className="px-4 text-lg font-bold text-slate-700 disabled:opacity-40"
+                      >
+                        −
+                      </button>
+                      <span className="flex min-w-12 items-center justify-center border-x border-slate-200 font-bold">
+                        {quantity}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={handleIncrease}
+                        disabled={quantity >= maxQty}
+                        aria-label="Increase quantity"
+                        className="px-4 text-lg font-bold text-slate-700 disabled:opacity-40"
+                      >
+                        +
+                      </button>
+                    </div>
+                    {product.stock > 0 && (
+                      <span className="self-center text-sm text-gray-400">
+                        / {product.stock} available
+                      </span>
+                    )}
+                    <Button
+                      variant="danger"
+                      size="lg"
+                      onClick={handleAddToCart}
+                      disabled={product.stock === 0}
+                      loading={addToCartMutation.isPending}
+                      leftIcon={<FiShoppingCart size={18} />}
+                      className="min-h-14 flex-1 rounded-xl bg-[#b9000b] font-extrabold uppercase tracking-wide hover:bg-[#a00009]"
+                      fullWidth
+                    >
+                      {product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
+                    </Button>
+                  </div>
 
-                  <button
-                    onClick={handleToggleWishlist}
-                    disabled={addToWishlistMutation.isPending || removeFromWishlistMutation.isPending}
-                    title={isInWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
-                    className={`w-12 h-12 flex items-center justify-center rounded-xl border-2 transition-all disabled:opacity-50 ${
-                      isInWishlist
-                        ? 'bg-red-500 border-red-500 text-white hover:bg-red-600'
-                        : 'border-gray-300 text-gray-500 hover:border-red-400 hover:text-red-500'
-                    }`}
-                  >
-                    <FiHeart size={20} fill={isInWishlist ? 'currentColor' : 'none'} />
-                  </button>
+                  {product.stock > 0 && (
+                    <Button
+                      variant="secondary"
+                      size="lg"
+                      onClick={handleBuyNow}
+                      loading={buyNowMutation.isPending}
+                      className="mt-3 min-h-14 w-full rounded-xl border-0 bg-slate-950 font-extrabold uppercase tracking-wide text-white hover:bg-black hover:text-white"
+                      fullWidth
+                    >
+                      Buy It Now
+                    </Button>
+                  )}
+
+                  <div className="mt-4 rounded-xl border border-amber-300 bg-amber-100 px-4 py-3 text-center text-sm text-amber-950">
+                    <FiTruck className="mr-2 inline-block text-[#8B0000]" size={18} />
+                    <strong className="text-[#8B0000]">Advance shipping charges</strong>
+                    {' '}will be applied to confirm the order.
+                  </div>
+
+                  <div className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-4">
+                    {[
+                      { icon: FiAward, title: 'Premium Quality', text: 'Carefully selected and quality-checked products' },
+                      { icon: FiTruck, title: 'Nationwide Delivery', text: 'Fast and reliable shipping across Pakistan' },
+                      { icon: FiLock, title: 'Secure Checkout', text: 'Protected and trusted order process' },
+                      { icon: FiHeadphones, title: 'Customer Support', text: 'Our team is available to assist with your order' },
+                    ].map(({ icon: Icon, title, text }) => (
+                      <div key={title} className="rounded-xl border border-slate-200 px-3 py-4 text-center">
+                        <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-[#8B0000]">
+                          <Icon size={18} />
+                        </div>
+                        <h3 className="text-xs font-extrabold text-slate-900">{title}</h3>
+                        <p className="mt-2 text-[10px] leading-relaxed text-slate-500">{text}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               ) : (
                 <div className="mt-auto rounded-xl border border-dashed border-gray-200 px-4 py-3 text-center text-sm text-gray-500">
@@ -298,14 +317,7 @@ const ProductDetailPage = () => {
                 </div>
               )}
 
-              {/* Delivery note */}
-              {product.stock > 0 && (
-                <p className="mt-4 text-xs text-gray-400 text-center">
-                  🚚 Free shipping on orders over 100
-                </p>
-              )}
             </div>
-          </div>
         </div>
 
         {/* ── Product specs table (clean, no raw IDs) ──────────────────── */}

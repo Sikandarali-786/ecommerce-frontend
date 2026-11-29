@@ -16,16 +16,19 @@ const Footer = () => {
     <footer className="bg-linear-to-r from-[#cf531f] to-[#10354a] text-white">
       {/* ── Main footer grid ─────────────────────────────────────────────── */}
       <div className="w-full px-6 sm:px-10 lg:px-16 pt-10 pb-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4">
 
           {/* ── Col 1: Brand ──────────────────────────────────────────────── */}
           <div>
+            <h4 className="mb-5 text-base font-black tracking-wide text-white sm:text-lg">
+              GET IN TOUCH
+            </h4>
             {/* Logo */}
             <div className="mb-5">
               <img
                 src={logoImg}
                 alt="Afzal Bikerz Store"
-                className="h-20 w-auto object-contain rounded-sm"
+                className="h-24 w-auto rounded-sm object-contain lg:h-20"
               />
             </div>
 
@@ -58,7 +61,7 @@ const Footer = () => {
             </div>
 
             {/* Social icons */}
-            <div className="flex items-center gap-3">
+            <div className="hidden items-center gap-3 lg:flex">
               <a
                 href="https://www.facebook.com/share/1EPHNehFik/?mibextid=wwXIfr"
                 target="_blank"
@@ -89,59 +92,91 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* ── Col 2: Quick Links ────────────────────────────────────────── */}
-          <div>
-            <h4 className="text-white font-bold text-base mb-4 tracking-wide">
-              Quick Links
-            </h4>
-            <ul className="space-y-2.5">
-              {[
-                { label: 'Shop All', to: '/products' },
-                { label: 'All collections', to: '/products' },
-                { label: 'CG 125 Fancy Fuel Tanks', to: '/products' },
-                { label: 'CD 70 Fancy Fuel Tanks', to: '/products' },
-                { label: 'Search', to: '/products' },
-                { label: 'Silencers', to: '/products' },
-                { label: 'Profile', to: '/profile' },
-              ].map(link => (
-                <li key={link.label}>
-                  <Link
-                    to={link.to}
-                    className="text-red-100 text-sm hover:text-white transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          {/* ── Col 2 & 3: Quick Links and Customer Support ──────────────── */}
+          <div className="grid grid-cols-2 gap-6 sm:col-span-2 lg:col-span-1 lg:contents">
+            <div className="min-w-0">
+              <h4 className="text-white font-bold text-sm sm:text-base mb-4 tracking-wide">
+                Quick Links
+              </h4>
+              <ul className="space-y-2.5">
+                {[
+                  { label: 'Shop All', to: '/products' },
+                  { label: 'All collections', to: '/products' },
+                  { label: 'CG 125 Fancy Fuel Tanks', to: '/products' },
+                  { label: 'CD 70 Fancy Fuel Tanks', to: '/products' },
+                  { label: 'Search', to: '/products' },
+                  { label: 'Silencers', to: '/products' },
+                  { label: 'Profile', to: '/profile' },
+                ].map(link => (
+                  <li key={link.label}>
+                    <Link
+                      to={link.to}
+                      className="block text-red-100 text-sm leading-snug hover:text-white transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="min-w-0">
+              <h4 className="text-white font-bold text-sm sm:text-base mb-4 tracking-wide">
+                Customer Support
+              </h4>
+              <ul className="space-y-2.5">
+                {[
+                  { label: 'Refund Policy', to: '/refund-policy' },
+                  { label: 'Shipping Policy', to: '/shipping-policy' },
+                  { label: 'Contact Information', to: '/contact' },
+                  { label: 'About Us', to: '/about' },
+                ].map(link => (
+                  <li key={link.label}>
+                    <Link
+                      to={link.to}
+                      className="block text-red-100 text-sm leading-snug hover:text-white transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          {/* ── Col 3: Customer Support ───────────────────────────────────── */}
-          <div>
-            <h4 className="text-white font-bold text-base mb-4 tracking-wide">
-              Customer Support
-            </h4>
-            <ul className="space-y-2.5">
-              {[
-                { label: 'Refund Policy', to: '/refund-policy' },
-                { label: 'Shipping Policy', to: '/shipping-policy' },
-                { label: 'Contact Information', to: '/contact' },
-                { label: 'About Us', to: '/about' },
-              ].map(link => (
-                <li key={link.label}>
-                  <Link
-                    to={link.to}
-                    className="text-red-100 text-sm hover:text-white transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          {/* ── Mobile social icons ──────────────────────────────────────── */}
+          <div className="flex items-center justify-center gap-5 border-t border-white/15 pt-6 sm:col-span-2 lg:hidden">
+            <a
+              href="https://www.facebook.com/share/1EPHNehFik/?mibextid=wwXIfr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-10 w-10 items-center justify-center text-white transition-transform hover:scale-110"
+              aria-label="Facebook"
+            >
+              <FaFacebookF size={21} />
+            </a>
+            <a
+              href="https://www.instagram.com/afzalbikerzstore?igsh=cWd5YXVsemRzZ3M0&utm_source=qr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-10 w-10 items-center justify-center text-white transition-transform hover:scale-110"
+              aria-label="Instagram"
+            >
+              <FaInstagram size={21} />
+            </a>
+            <a
+              href="https://tiktok.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-10 w-10 items-center justify-center text-white transition-transform hover:scale-110"
+              aria-label="TikTok"
+            >
+              <FaTiktok size={21} />
+            </a>
           </div>
 
           {/* ── Col 4: Newsletter ─────────────────────────────────────────── */}
-          <div>
+          <div className="hidden lg:block">
             <h4 className="text-white font-bold text-base mb-2 tracking-wide">
               Newsletter Signup
             </h4>

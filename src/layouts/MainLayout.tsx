@@ -1,7 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import ScrollToTop from '../components/ScrollToTop';
 import ScrollRestoration from '../components/ScrollRestoration';
 import FirstTimePopup from '../components/FirstTimePopup';
 import { FaWhatsapp } from 'react-icons/fa';
@@ -18,7 +17,7 @@ const MainLayout = () => {
         <Outlet />
       </main>
       <Footer />
-      <ScrollToTop />
+      {/* <ScrollToTop /> */}
       <FirstTimePopup />
 
       {/* ── Floating WhatsApp Button ─────────────────────────────────────── */}
@@ -38,4 +37,3 @@ const MainLayout = () => {
 };
 
 export default MainLayout;
-
