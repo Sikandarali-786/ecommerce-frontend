@@ -232,60 +232,58 @@ const ProductDetailPage = () => {
                       </label>
                     </div>
                   )}
-                  <div className="flex flex-col gap-3 sm:flex-row">
-                    <div className="flex shrink-0 overflow-hidden rounded-xl border border-slate-200">
-                      <button
-                        type="button"
-                        onClick={handleDecrease}
-                        disabled={quantity <= 1 || product.stock === 0}
-                        aria-label="Decrease quantity"
-                        className="px-4 text-lg font-bold text-slate-700 disabled:opacity-40"
+                  <div className="flex flex-col gap-3">
+                    <div className="flex items-center gap-2">
+                      <div className="flex h-12 shrink-0 overflow-hidden rounded-xl border border-slate-200">
+                        <button
+                          type="button"
+                          onClick={handleDecrease}
+                          disabled={quantity <= 1 || product.stock === 0}
+                          aria-label="Decrease quantity"
+                          className="w-9 text-base font-bold text-slate-700 disabled:opacity-40 sm:w-10"
+                        >
+                          −
+                        </button>
+                        <span className="flex w-10 items-center justify-center border-x border-slate-200 text-sm font-bold">
+                          {quantity}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleIncrease}
+                          disabled={quantity >= maxQty}
+                          aria-label="Increase quantity"
+                          className="w-9 text-base font-bold text-slate-700 disabled:opacity-40 sm:w-10"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <Button
+                        variant="danger"
+                        size="lg"
+                        onClick={handleAddToCart}
+                        disabled={product.stock === 0}
+                        loading={addToCartMutation.isPending}
+                        leftIcon={<FiShoppingCart size={18} />}
+                        className="min-h-12 min-w-0 flex-1 rounded-xl bg-[#b9000b] px-3 text-sm font-extrabold uppercase tracking-wide hover:bg-[#a00009] sm:text-base"
                       >
-                        −
-                      </button>
-                      <span className="flex min-w-12 items-center justify-center border-x border-slate-200 font-bold">
-                        {quantity}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={handleIncrease}
-                        disabled={quantity >= maxQty}
-                        aria-label="Increase quantity"
-                        className="px-4 text-lg font-bold text-slate-700 disabled:opacity-40"
-                      >
-                        +
-                      </button>
+                        {product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
+                      </Button>
                     </div>
-                    {product.stock > 0 && (
-                      <span className="self-center text-sm text-gray-400">
-                        / {product.stock} available
-                      </span>
-                    )}
-                    <Button
-                      variant="danger"
-                      size="lg"
-                      onClick={handleAddToCart}
-                      disabled={product.stock === 0}
-                      loading={addToCartMutation.isPending}
-                      leftIcon={<FiShoppingCart size={18} />}
-                      className="min-h-14 flex-1 rounded-xl bg-[#b9000b] font-extrabold uppercase tracking-wide hover:bg-[#a00009]"
-                      fullWidth
-                    >
-                      {product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
-                    </Button>
-                  </div>
+                  {product.stock > 0 && (
+                    <span className="ml-1 -mt-1 text-xs text-gray-400">
+                      {product.stock} available
+                    </span>
+                  )}
 
                   {product.stock > 0 && (
-                    <Button
-                      variant="secondary"
-                      size="lg"
+                    <button
+                      type="button"
                       onClick={handleBuyNow}
-                      loading={buyNowMutation.isPending}
-                      className="mt-3 min-h-14 w-full rounded-xl border-0 bg-slate-950 font-extrabold uppercase tracking-wide text-white hover:bg-black hover:text-white"
-                      fullWidth
+                      disabled={buyNowMutation.isPending}
+                      className="min-h-12 w-full rounded-xl bg-[#111111] px-6 py-3 text-sm font-extrabold uppercase tracking-wide text-white shadow-sm transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-70 sm:text-base"
                     >
-                      Buy It Now
-                    </Button>
+                      {buyNowMutation.isPending ? 'Processing...' : 'Buy It Now'}
+                    </button>
                   )}
 
                   <div className="mt-4 rounded-xl border border-amber-300 bg-amber-100 px-4 py-3 text-center text-sm text-amber-950">
@@ -309,6 +307,7 @@ const ProductDetailPage = () => {
                         <p className="mt-2 text-[10px] leading-relaxed text-slate-500">{text}</p>
                       </div>
                     ))}
+                  </div>
                   </div>
                 </div>
               ) : (

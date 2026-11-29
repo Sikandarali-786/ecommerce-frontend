@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  FiTruck, FiPhone, FiRefreshCw, FiCheckSquare, FiArrowRight,
+  FiTruck, FiPhone, FiRefreshCw, FiCheckSquare,
 } from 'react-icons/fi';
 import { useSEO } from '../../hooks/useSEO';
 import { useCategories } from '../../hooks/useCategories';
@@ -12,6 +12,8 @@ import HeroBanner from '../../components/HeroBanner';
 const DealZone = lazy(() => import('../../components/DealZone'));
 const TestimonialSection = lazy(() => import('../../components/TestimonialSection'));
 const VideoShowcase = lazy(() => import('../../components/VideoShowcase'));
+const SilencerProductsSection = lazy(() => import('../../components/SilencerProductsSection'));
+const FuelTankProductsSection = lazy(() => import('../../components/FuelTankProductsSection'));
 
 const featureCards = [
   {
@@ -82,6 +84,12 @@ const HomePage = () => {
   });
   const { data: categoriesData, isLoading: categoriesLoading } = useCategories();
   const categories = categoriesData?.categories ?? [];
+  const silencerCategory = categories.find(category =>
+    `${category.name} ${category.slug}`.toLowerCase().includes('silencer'),
+  );
+  const fuelTankCategory = categories.find(category =>
+    `${category.name} ${category.slug}`.toLowerCase().replace(/[\s_-]+/g, '').includes('fueltank'),
+  );
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -154,8 +162,14 @@ const HomePage = () => {
       <Suspense fallback={<div className="h-64 bg-slate-100 animate-pulse" />}>
         <VideoShowcase />
       </Suspense>
+      <Suspense fallback={<div className="h-96 animate-pulse bg-slate-100" />}>
+        <SilencerProductsSection category={silencerCategory} />
+      </Suspense>
       <Suspense fallback={<div className="h-64 bg-slate-100 animate-pulse" />}>
         <DealZone />
+      </Suspense>
+      <Suspense fallback={<div className="h-96 animate-pulse bg-slate-100" />}>
+        <FuelTankProductsSection category={fuelTankCategory} />
       </Suspense>
       <Suspense fallback={<div className="h-48 bg-slate-100 animate-pulse" />}>
         <TestimonialSection />

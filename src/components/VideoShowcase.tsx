@@ -51,7 +51,7 @@ const VideoShowcase = () => {
               {videoItems.map((item, index) => (
                 <div
                   key={`${copy}-${index}`}
-                  className="group w-[calc(100vw-2rem)] shrink-0 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm sm:w-[320px] xl:w-[280px]"
+                  className="group w-[85vw] shrink-0 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm sm:w-[320px] xl:w-[280px]"
                 >
                   <div className="relative overflow-hidden rounded-t-3xl bg-slate-900">
                     <video

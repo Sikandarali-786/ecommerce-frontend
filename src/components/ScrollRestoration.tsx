@@ -1,37 +1,41 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const ScrollRestoration = () => {
   const { pathname, search, hash } = useLocation();
 
-  // Disable browser scroll restoration so we can control it
-  useEffect(() => {
+  useLayoutEffect(() => {
     if ('scrollRestoration' in history) {
-      try {
-        history.scrollRestoration = 'manual';
-      } catch (e) {
-        // ignore
-      }
+      history.scrollRestoration = 'manual';
     }
-    return () => {
-      if ('scrollRestoration' in history) {
-        try {
-          history.scrollRestoration = 'auto';
-        } catch (e) {
-          // ignore
-        }
-      }
-    };
   }, []);
 
-  // Scroll to top on navigation (pathname/search/hash changes)
-  useEffect(() => {
-    // small timeout to ensure browser has finished any focus/restore actions
-    const t = window.setTimeout(() => {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    }, 0);
+  // Reset after route changes and once more after the browser finishes restoring scroll.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const body = document.body;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    const scrollToTop = () => {
+      root.scrollTop = 0;
+      body.scrollTop = 0;
+      window.scrollTo(0, 0);
+    };
 
-    return () => clearTimeout(t);
+    scrollToTop();
+    const frame = window.requestAnimationFrame(scrollToTop);
+    const timeout = window.setTimeout(() => {
+      scrollToTop();
+      window.requestAnimationFrame(() => {
+        root.style.scrollBehavior = previousScrollBehavior;
+      });
+    }, 50);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timeout);
+      root.style.scrollBehavior = previousScrollBehavior;
+    };
   }, [pathname, search, hash]);
 
   return null;

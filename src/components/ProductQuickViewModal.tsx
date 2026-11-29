@@ -30,9 +30,10 @@ const ProductQuickViewModal = ({
 
   useEffect(() => {
     if (!isOpen) return;
+    const previousBodyOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousBodyOverflow;
     };
   }, [isOpen]);
 
@@ -69,7 +70,7 @@ const ProductQuickViewModal = ({
 
   return (
     <div
-      className="fixed inset-0 z-1100 flex items-center justify-center p-4"
+      className="fixed inset-0 z-1100 flex items-start justify-center sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="quick-view-title"
@@ -79,10 +80,10 @@ const ProductQuickViewModal = ({
         onClick={onClose}
       />
 
-      <div className="relative z-10 w-full max-w-6xl overflow-hidden rounded-3xl bg-white shadow-2xl">
-        <div className="flex items-start justify-between p-5 border-b border-slate-200">
+      <div className="relative z-10 flex max-h-dvh w-full flex-col overflow-y-auto bg-white shadow-2xl sm:max-h-[90vh] sm:max-w-6xl sm:overflow-hidden sm:rounded-3xl">
+        <div className="sticky top-0 z-20 flex shrink-0 items-start justify-between border-b border-slate-200 bg-white p-4 sm:p-5">
           <div>
-            <h2 id="quick-view-title" className="text-xl font-bold text-slate-900">
+            <h2 id="quick-view-title" className="text-base font-bold text-slate-900 sm:text-xl">
               {product.title}
             </h2>
             <p className="text-sm text-slate-500 mt-1">
@@ -98,9 +99,9 @@ const ProductQuickViewModal = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-6 p-6">
-          <div className="space-y-4">
-            <div className="relative rounded-4xl overflow-hidden bg-slate-100 aspect-4/3">
+        <div className="grid min-h-0 grid-cols-1 gap-4 p-4 sm:gap-6 sm:p-6 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="space-y-3 sm:space-y-4">
+            <div className="relative aspect-[4/3] max-h-[36dvh] overflow-hidden rounded-3xl bg-slate-100 sm:max-h-none sm:rounded-4xl">
               <img
                 src={selectedImageUrl}
                 alt={`${product.title} image ${selectedImage + 1}`}
@@ -108,13 +109,13 @@ const ProductQuickViewModal = ({
                 onError={(e) => { e.currentTarget.src = 'https://placehold.co/600x600?text=No+Image'; }}
               />
             </div>
-            <div className="grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-4 gap-2 sm:gap-3">
               {images.slice(0, 4).map((img, index) => (
                 <button
                   key={img}
                   type="button"
                   onClick={() => setSelectedImage(index)}
-                  className={`aspect-square overflow-hidden rounded-3xl border transition-all ${
+                  className={`aspect-square max-w-20 overflow-hidden rounded-2xl border transition-all sm:max-w-none sm:rounded-3xl ${
                     selectedImage === index
                       ? 'border-[#10354a] shadow-lg'
                       : 'border-slate-200 hover:border-slate-400'
@@ -131,12 +132,12 @@ const ProductQuickViewModal = ({
             </div>
           </div>
 
-          <div className="flex flex-col justify-between gap-6">
+          <div className="flex min-w-0 flex-col justify-between gap-4 sm:gap-6">
             <div className="space-y-4">
               <div>
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
                   <div className="flex items-baseline gap-2.5 flex-wrap">
-                    <span className="text-3xl font-bold text-slate-900">
+                    <span className="text-2xl font-bold text-slate-900 sm:text-3xl">
                       PKR {product.price.toLocaleString()}
                     </span>
                     {product.originalPrice && product.originalPrice > product.price && (
@@ -150,7 +151,7 @@ const ProductQuickViewModal = ({
                       </>
                     )}
                   </div>
-                  <span className="text-sm font-semibold uppercase tracking-[0.3em] text-slate-500">
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 sm:text-sm sm:tracking-[0.3em]">
                     {stockLabel}
                   </span>
                 </div>
@@ -159,7 +160,7 @@ const ProductQuickViewModal = ({
                 </p>
               </div>
 
-              <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 sm:rounded-3xl sm:p-4">
                 <p className="text-sm font-semibold text-slate-500 mb-2">Product Info</p>
                 <div className="space-y-3 text-sm text-slate-700">
                   <div className="flex justify-between">
@@ -186,9 +187,9 @@ const ProductQuickViewModal = ({
             </div>
 
             <div className="space-y-3">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
                 <Button
-                  variant="orange"
+                  variant="primary"
                   size="lg"
                   onClick={onAddToCart}
                   loading={addToCartLoading}
@@ -202,7 +203,7 @@ const ProductQuickViewModal = ({
                   type="button"
                   onClick={onToggleWishlist}
                   disabled={wishlistLoading}
-                  className={`inline-flex h-14 items-center justify-center gap-2 rounded-3xl border px-4 text-sm font-semibold transition-colors ${
+                  className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-semibold transition-colors sm:h-14 sm:rounded-3xl sm:py-0 ${
                     isInWishlist
                       ? 'border-red-500 bg-red-50 text-red-600 hover:bg-red-100'
                       : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50'
@@ -216,7 +217,7 @@ const ProductQuickViewModal = ({
               <Link
                 to={`/products/${product._id}`}
                 onClick={onClose}
-                className="inline-flex h-14 items-center justify-center rounded-3xl border border-slate-200 bg-transparent text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+                className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-slate-200 bg-transparent px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 sm:h-14 sm:rounded-3xl sm:py-0"
               >
                 View full product page
               </Link>
