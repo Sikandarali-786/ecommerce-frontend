@@ -15,17 +15,11 @@
   visibility: hidden;
   pointer-events: none;
 }
-.splash-spinner {
-  width: 48px;
-  height: 48px;
+.splash-loader {
+  width: 80px;
+  height: 80px;
   margin-bottom: 18px;
-  border: 3px solid rgba(255, 255, 255, 0.25);
-  border-top-color: #ffffff;
-  border-radius: 50%;
-  animation: splash-spin 0.75s linear infinite;
-}
-@keyframes splash-spin {
-  to { transform: rotate(360deg); }
+  object-fit: contain;
 }
 .splash-title {
   color: #ffffff;
