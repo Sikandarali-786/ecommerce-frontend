@@ -163,7 +163,7 @@ const ProductCard = ({ product, variant = 'default' }: ProductCardProps) => {
             )}
 
             {product.originalPrice && product.originalPrice > product.price && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-red-600 text-white shadow-sm animate-pulse">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-orange-600 text-white shadow-sm animate-pulse">
                 {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF
               </span>
             )}
@@ -275,7 +275,7 @@ const ProductCard = ({ product, variant = 'default' }: ProductCardProps) => {
               title="Add to cart"
             >
               <FiShoppingCart size={15} />
-              <span>{addToCartMutation.isPending ? 'Adding…' : 'Add'}</span>
+              <span>{addToCartMutation.isPending ? 'Adding to Cart…' : 'Add to Cart'}</span>
             </button>
           </div>
         </div>

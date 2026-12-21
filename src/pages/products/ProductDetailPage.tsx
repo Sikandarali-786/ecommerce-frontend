@@ -199,7 +199,7 @@ const ProductDetailPage = () => {
                     <span className="text-base font-medium text-gray-400 line-through">
                       PKR {product.originalPrice.toLocaleString()}
                     </span>
-                    <span className="rounded-md bg-red-700 px-2.5 py-1 text-xs font-bold text-white">
+                    <span className="rounded-md bg-orange-600 px-2.5 py-1 text-xs font-bold text-white">
                       {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF
                     </span>
                   </>

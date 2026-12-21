@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiMapPin, FiMail, FiPhone } from 'react-icons/fi';
 import { FaFacebookF, FaInstagram, FaTiktok } from 'react-icons/fa';
-import logoImg from "../assets/images/logo.png"
+import navbarLogoImg from '../assets/images/logo-afzal-bikerz.png';
 
 const Footer = () => {
   const [email, setEmail] = useState('');
@@ -26,7 +26,7 @@ const Footer = () => {
             {/* Logo */}
             <div className="mb-5">
               <img
-                src={logoImg}
+                src={navbarLogoImg}
                 alt="Afzal Bikerz Store"
                 className="h-24 w-auto rounded-sm object-contain lg:h-20"
               />

@@ -80,7 +80,7 @@ const ProductQuickViewModal = ({
         onClick={onClose}
       />
 
-      <div className="relative z-10 flex max-h-dvh w-full flex-col overflow-y-auto bg-white shadow-2xl sm:max-h-[90vh] sm:max-w-6xl sm:overflow-hidden sm:rounded-3xl">
+      <div className="relative z-10 flex max-h-dvh w-full flex-col overflow-y-auto bg-white shadow-2xl sm:max-h-[90vh] sm:max-w-6xl sm:rounded-3xl">
         <div className="sticky top-0 z-20 flex shrink-0 items-start justify-between border-b border-slate-200 bg-white p-4 sm:p-5">
           <div>
             <h2 id="quick-view-title" className="text-base font-bold text-slate-900 sm:text-xl">
