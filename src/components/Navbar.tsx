@@ -2,6 +2,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   FiShoppingCart, FiLogOut, FiMenu, FiX, FiHeart,
   FiPackage, FiChevronDown, FiSettings, FiSearch, FiUser, FiMapPin,
+  FiGrid, FiTag, FiShoppingBag, FiUsers,
   FiStar, FiShield, FiTruck, FiPhone, FiMail,
 } from 'react-icons/fi';
 import { FaFire, FaRocket, FaHeart } from 'react-icons/fa';
@@ -20,6 +21,14 @@ const ANNOUNCEMENT_ITEMS: { icon: ReactNode; label: string }[] = [
   { icon: <FaRocket className="text-sky-300" size={13} />, label: '1000+ Riders' },
   { icon: <FaFire className="text-orange-300" size={13} />, label: 'Best Seller 2025' },
   { icon: <FiTruck size={14} />, label: 'Fast Delivery' },
+];
+
+const ADMIN_MOBILE_NAV_ITEMS = [
+  { to: '/admin', label: 'Dashboard', icon: FiGrid },
+  { to: '/admin/products', label: 'Products', icon: FiPackage },
+  { to: '/admin/categories', label: 'Categories', icon: FiTag },
+  { to: '/admin/orders', label: 'Orders', icon: FiShoppingBag },
+  { to: '/admin/users', label: 'Users', icon: FiUsers },
 ];
 
 const Navbar = () => {
@@ -118,7 +127,9 @@ const Navbar = () => {
   };
 
   const isActive = (path: string) =>
-    path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
+    path === '/' || path === '/admin'
+      ? location.pathname === path
+      : location.pathname.startsWith(path);
 
   const goToLogin = (targetPath: string) => {
     navigate('/login', { state: { from: targetPath } });
@@ -607,6 +618,15 @@ const Navbar = () => {
             <div className="min-h-0 flex-1 overflow-y-auto">
               {mobileMenuTab === 'menu' ? (
                 <>
+                  {admin && ADMIN_MOBILE_NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+                    <Link
+                      key={to}
+                      to={to}
+                      className={`flex items-center gap-3 border-b border-slate-100 px-6 py-4 text-base ${isActive(to) ? 'font-semibold text-[#8B0000]' : 'text-slate-800'}`}
+                    >
+                      <Icon size={20} /> {label}
+                    </Link>
+                  ))}
                   {showCustomerActions && (
                     <>
                       <Link to="/wishlist" className="flex items-center gap-3 border-b border-slate-100 px-6 py-4 text-base text-slate-800">

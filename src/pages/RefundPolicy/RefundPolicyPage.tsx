@@ -73,8 +73,7 @@ const RefundPolicyPage: React.FC = () => {
               <FiMapPin className="w-5 h-5 text-[#cf531f] shrink-0 mt-0.5" />
               <div className="text-sm">
                 <span className="font-bold text-slate-900 block mb-1">Return Shipping Address:</span>
-                <span className="text-slate-600 italic block mb-1"></span>
-                <span className="text-xs text-slate-500">(Zam Zam Autos Decoration Hussain aGahi Road Multan)</span>
+                <span className="text-slate-600">Zam Zam Autos Decoration, Zam Zam Auto Center, Shop No. 6, AB Corner, Opposite Zikriya Shopping Center, Auto Street Market, Hussain Agahi Road, Multan.</span>
               </div>
             </div>
 

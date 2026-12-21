@@ -13,7 +13,7 @@ import {
   setUser,
 } from '../../utils/auth';
 import { loginSchema, type LoginFormData } from '../../schemas/auth.schema';
-import logoImg from '../../assets/images/logo.png';
+// import logoImg from '../../assets/images/logo.png';
 import FormField from '../../components/FormField';
 import Button from '../../components/Button';
 
@@ -94,8 +94,13 @@ const LoginPage = () => {
         setToken(response.token);
         setUser(response.user);
         toast.success('Welcome back!');
-        const defaultRedirect = response.user.role === 'admin' ? '/admin' : '/';
-        navigate(loginState?.from || defaultRedirect);
+        const adminPath = loginState?.from;
+        const redirectTo = response.user.role === 'admin'
+          ? adminPath === '/admin' || adminPath?.startsWith('/admin/')
+            ? adminPath
+            : '/admin'
+          : loginState?.from || '/';
+        navigate(redirectTo);
       }
     } catch (error: any) {
       const message = error.response?.data?.message || 'Login failed. Please try again.';
@@ -133,11 +138,11 @@ const LoginPage = () => {
           {/* Top: logo + brand */}
           <div className="relative z-10">
             <div className="flex items-center gap-3 mb-10">
-              <img
+              {/* <img
                 src={logoImg}
                 alt="Afzal Bikerz Store"
                 className="h-16 w-16 object-contain rounded-xl bg-white/10 p-1"
-              />
+              /> */}
               <div>
                 <p className="text-white font-bold text-base leading-tight">Afzal Bikerz</p>
                 <p className="text-red-200 text-xs">Store</p>
@@ -174,8 +179,8 @@ const LoginPage = () => {
         <div className="flex-1 flex flex-col justify-center px-8 py-10 sm:px-12">
 
           {/* Mobile logo */}
-          <div className="flex items-center gap-3 mb-8 md:hidden">
-            <img src={logoImg} alt="Logo" className="h-10 w-10 object-contain rounded-lg" />
+          <div className="mb-8 flex flex-col items-center gap-2 text-center md:hidden">
+            {/* <img src={logoImg} alt="Afzal Bikerz Store" className="h-16 w-16 object-contain rounded-lg" /> */}
             <span className="font-bold text-[#8B0000] text-lg">Afzal Bikerz Store</span>
           </div>
 

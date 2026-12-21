@@ -6,7 +6,7 @@ import { FiMail, FiLock, FiUser, FiEye, FiEyeOff, FiShield, FiTruck, FiStar } fr
 import toast from 'react-hot-toast';
 import { registerUser } from '../../api';
 import { registerSchema, type RegisterFormData } from '../../schemas/auth.schema';
-import logoImg from '../../assets/images/logo.png';
+// import logoImg from '../../assets/images/logo.png';
 import FormField from '../../components/FormField';
 import Button from '../../components/Button';
 
@@ -62,11 +62,11 @@ const RegisterPage = () => {
 
           <div className="relative z-10">
             <div className="flex items-center gap-3 mb-10">
-              <img
+              {/* <img
                 src={logoImg}
                 alt="Afzal Bikerz Store"
                 className="h-16 w-16 object-contain rounded-xl bg-white/10 p-1"
-              />
+              /> */}
               <div>
                 <p className="text-white font-bold text-base leading-tight">Afzal Bikerz</p>
                 <p className="text-red-200 text-xs">Studio</p>
@@ -102,7 +102,7 @@ const RegisterPage = () => {
 
           {/* Mobile logo */}
           <div className="flex items-center gap-3 mb-8 md:hidden">
-            <img src={logoImg} alt="Logo" className="h-10 w-10 object-contain rounded-lg" />
+            {/* <img src={logoImg} alt="Logo" className="h-10 w-10 object-contain rounded-lg" /> */}
             <span className="font-bold text-[#8B0000] text-lg">Afzal Bikerz Store</span>
           </div>
 

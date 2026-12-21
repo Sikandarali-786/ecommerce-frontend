@@ -35,7 +35,7 @@ const Footer = () => {
             {/* Address */}
             <div className="flex items-start gap-2 text-red-100 text-sm mb-3">
               <FiMapPin size={15} className="mt-0.5 shrink-0 text-[#ffcfb0]" />
-              <span>Zam Zam Autos Decoration Hussain a Gahi Road Multan</span>
+              <span>Zam Zam Autos Decoration, Zam Zam Auto Center, Shop No. 6, AB Corner, Opposite Zikriya Shopping Center, Auto Street Market, Hussain Agahi Road, Multan.</span>
             </div>
 
             {/* Email */}

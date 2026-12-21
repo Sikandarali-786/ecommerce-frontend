@@ -145,7 +145,7 @@ const ProductQuickViewModal = ({
                         <span className="text-base font-semibold text-slate-400 line-through">
                           PKR {product.originalPrice.toLocaleString()}
                         </span>
-                        <span className="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                        <span className="bg-orange-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">
                           {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF
                         </span>
                       </>

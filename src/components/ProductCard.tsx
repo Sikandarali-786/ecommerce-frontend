@@ -6,7 +6,7 @@ import { useAddToCart } from '../hooks/useCart';
 import { useAddToWishlist, useRemoveFromWishlist, useIsInWishlist } from '../hooks/useWishlist';
 import type { Product } from '../types';
 import { getImageUrl } from '../utils/image';
-import logoImg from '../assets/images/logo-afzal-bikerz.png';
+// import logoImg from '../assets/images/logo-afzal-bikerz.png';
 import ProductQuickViewModal from './ProductQuickViewModal';
 
 interface ProductCardProps {
@@ -62,6 +62,9 @@ const ProductCard = ({ product, variant = 'default' }: ProductCardProps) => {
       : 'Afzal Genuine';
 
   const productWeight = product.weight ?? 1;
+  const discountPercentage = product.originalPrice && product.originalPrice > product.price
+    ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+    : null;
 
   if (variant === 'catalog') {
     return (
@@ -70,12 +73,12 @@ const ProductCard = ({ product, variant = 'default' }: ProductCardProps) => {
           onClick={handleCardClick}
           className="group cursor-pointer"
         >
-          <div className="relative aspect-square overflow-hidden bg-slate-100">
-            <img
+          <div className="relative aspect-square overflow-hidden rounded-[10px] bg-slate-200">
+            {/* <img
               src={logoImg}
               alt="Afzal Bikerz"
               className="pointer-events-none absolute left-1/2 top-2 z-10 h-8 w-auto -translate-x-1/2 object-contain opacity-85 drop-shadow-sm"
-            />
+            /> */}
             <img
               src={imageUrl}
               alt={product.title}
@@ -84,9 +87,9 @@ const ProductCard = ({ product, variant = 'default' }: ProductCardProps) => {
                 e.currentTarget.src = 'https://placehold.co/300x300?text=No+Image';
               }}
             />
-            {product.originalPrice && product.originalPrice > product.price && (
-              <span className="absolute right-3 top-3 rounded bg-orange-600 px-2 py-1 text-sm font-bold text-white">
-                -{Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
+            {discountPercentage !== null && (
+              <span className="absolute right-2 top-2 z-10 rounded bg-orange-600 px-1.5 py-0.5 text-[10px] font-bold text-white sm:px-2 sm:py-1 sm:text-sm">
+                -{discountPercentage}%
               </span>
             )}
             <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -183,12 +186,12 @@ const ProductCard = ({ product, variant = 'default' }: ProductCardProps) => {
         </div>
 
         {/* Product Image Container */}
-        <div className="relative h-40 w-full flex items-center justify-center bg-slate-50/50 p-4 overflow-hidden sm:h-52 sm:p-6">
-          <img
+        <div className="relative h-40 w-full flex items-center justify-center overflow-hidden rounded-[10px] bg-slate-200 p-4 sm:h-52 sm:p-6">
+          {/* <img
             src={logoImg}
             alt="Afzal Bikerz"
             className="pointer-events-none absolute left-1/2 top-2 z-10 h-8 w-auto -translate-x-1/2 object-contain opacity-85 drop-shadow-sm"
-          />
+          /> */}
 
           {/* Quick View Button overlay on hover */}
           <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
