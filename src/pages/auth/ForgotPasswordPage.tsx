@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiMail, FiArrowLeft, FiCheckCircle } from 'react-icons/fi';
 import { forgotPassword } from '../../api/auth.api';
-import logoImg from '../../assets/images/logo.png';
 import Button from '../../components/Button';
 
 const ForgotPasswordPage = () => {
@@ -39,8 +38,7 @@ const ForgotPasswordPage = () => {
       <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden">
 
         {/* Header strip */}
-        <div className="bg-linear-to-r from-[#10354a] to-[#cf531f] px-8 py-6 flex items-center gap-4">
-          <img src={logoImg} alt="Logo" className="h-12 w-12 object-contain rounded-xl bg-white/10 p-1" />
+        <div className="bg-linear-to-r from-[#10354a] to-[#cf531f] px-8 py-6">
           <div>
             <p className="text-white font-bold text-base leading-tight">Afzal Bikerz Store</p>
             <p className="text-red-200 text-xs">Reset your password</p>

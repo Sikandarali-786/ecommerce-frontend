@@ -55,7 +55,7 @@ const CategoriesPage = () => {
             {categories.map((category) => (
               <Link
                 key={category._id}
-                to={`/products?category=${encodeURIComponent(category.slug)}`}
+                to={`/products?category=${encodeURIComponent(category._id)}`}
                 className="group block overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
               >
                 <div className="relative h-64 overflow-hidden">

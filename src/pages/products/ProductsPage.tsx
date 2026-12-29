@@ -131,10 +131,10 @@ const ProductsPage = () => {
 
     setSearchInput(searchFromUrl);
 
-    let catId = '';
+    let catId = slugFromUrl;
     if (slugFromUrl && categoriesData?.categories) {
       const matched = categoriesData.categories.find(c => c.slug === slugFromUrl);
-      catId = matched?._id ?? '';
+      catId = matched?._id ?? slugFromUrl;
     }
 
     setFilters({
@@ -160,7 +160,7 @@ const ProductsPage = () => {
 
   const activeCategoryName =
     filters.category && categoriesData?.categories
-      ? (categoriesData.categories.find(c => c._id === filters.category)?.name ?? '')
+      ? (categoriesData.categories.find(c => c._id === filters.category || c.slug === filters.category)?.name ?? '')
       : filters.maxPrice === '999' || filters.maxPrice === '1000'
       ? 'Under Rs. 999 (Budget Deals)'
       : filters.maxPrice

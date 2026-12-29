@@ -54,7 +54,7 @@ const Navbar = () => {
   const cartCount = cartData?.cart?.items?.reduce((sum, item) => sum + item.quantity, 0) ?? 0;
 
   // ── Dynamic categories from backend ──────────────────────────────────────
-  const { data: categoriesData } = useCategories();
+  const { data: categoriesData, isLoading: categoriesLoading, isError: categoriesError } = useCategories();
   const categories = categoriesData?.categories ?? [];
 
   // Which category slug is currently active (from URL)
@@ -243,6 +243,16 @@ const Navbar = () => {
             >
               <FiSearch size={24} />
             </button>
+            {authenticated && (
+              <Link
+                to={admin ? '/admin' : '/profile'}
+                className="flex h-10 items-center gap-1 px-1 text-[11px] font-semibold text-white"
+                aria-label={admin ? 'Admin panel' : 'My account'}
+              >
+                {admin ? <MdAdminPanelSettings size={20} /> : <FiUser size={20} />}
+                <span>{admin ? 'Admin' : 'Account'}</span>
+              </Link>
+            )}
             {showCustomerActions && (
               authenticated ? (
                 <Link to="/cart" className="relative flex h-10 w-10 items-center justify-center text-white" aria-label="Cart">
@@ -299,7 +309,7 @@ const Navbar = () => {
 
             <div className="hidden lg:block flex-1 overflow-hidden">
               <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide py-1">
-                {categories.length === 0 ? (
+                {categoriesLoading ? (
                   // Skeleton placeholders while loading
                   Array.from({ length: 5 }).map((_, i) => (
                     <div
@@ -307,14 +317,14 @@ const Navbar = () => {
                       className="h-4 w-24 bg-slate-100 rounded animate-pulse mx-1.5 shrink-0"
                     />
                   ))
-                ) : (
+                ) : categories.length > 0 ? (
                   categories.map((cat) => {
-                    const isActivecat = activeCategorySlug === cat.slug
+                    const isActivecat = (activeCategorySlug === cat.slug || activeCategorySlug === cat._id)
                       && location.pathname.startsWith('/products');
                     return (
                       <Link
                         key={cat._id}
-                        to={`/products?category=${encodeURIComponent(cat.slug)}`}
+                        to={`/products?category=${encodeURIComponent(cat._id)}`}
                         className={`relative flex items-center gap-1.5 px-3 py-2 text-[13px] font-semibold whitespace-nowrap transition-colors rounded-md shrink-0 ${isActivecat
                           ? 'text-[#8B0000] bg-red-50'
                           : 'text-slate-700 hover:text-[#8B0000] hover:bg-red-50'
@@ -324,6 +334,13 @@ const Navbar = () => {
                       </Link>
                     );
                   })
+                ) : (
+                  <Link
+                    to="/categories"
+                    className={`flex items-center px-3 py-2 text-[13px] font-semibold whitespace-nowrap rounded-md ${categoriesError ? 'text-red-700 hover:bg-red-50' : 'text-slate-700 hover:text-[#8B0000] hover:bg-red-50'}`}
+                  >
+                    {categoriesError ? 'Categories unavailable' : 'Browse Categories'}
+                  </Link>
                 )}
               </div>
             </div>
@@ -618,6 +635,30 @@ const Navbar = () => {
             <div className="min-h-0 flex-1 overflow-y-auto">
               {mobileMenuTab === 'menu' ? (
                 <>
+                  {authenticated ? (
+                    <>
+                      <Link
+                        to="/profile"
+                        className="flex items-center gap-3 border-b border-slate-100 px-6 py-4 text-base text-slate-800"
+                      >
+                        <FiUser size={20} /> My Account{user?.name ? ` (${user.name})` : ''}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="flex w-full items-center gap-3 border-b border-slate-100 px-6 py-4 text-left text-base text-red-700"
+                      >
+                        <FiLogOut size={20} /> Logout
+                      </button>
+                    </>
+                  ) : (
+                    <Link
+                      to="/login"
+                      className="flex items-center gap-3 border-b border-slate-100 px-6 py-4 text-base font-semibold text-[#8B0000]"
+                    >
+                      <FiUser size={20} /> Login / Sign in
+                    </Link>
+                  )}
                   {admin && ADMIN_MOBILE_NAV_ITEMS.map(({ to, label, icon: Icon }) => (
                     <Link
                       key={to}
@@ -650,6 +691,9 @@ const Navbar = () => {
                       <a href="tel:+923048405899" className="flex items-center gap-2 text-sm text-slate-600">
                         <FiPhone size={17} /> +923048405899
                       </a>
+                      <a href="tel:+923700780090" className="mt-2 flex items-center gap-2 text-sm text-slate-600">
+                        <FiPhone size={17} /> +923700780090
+                      </a>
                       <a href="mailto:rehanqureshi@gmail.com" className="mt-2 flex items-center gap-2 text-sm text-slate-600">
                         <FiMail size={17} /> rehanqureshi@gmail.com
                       </a>
@@ -658,15 +702,26 @@ const Navbar = () => {
                 </>
               ) : (
                 <>
+                  <Link
+                    to="/categories"
+                    className="block border-b border-slate-100 px-6 py-3.5 text-base font-semibold text-[#8B0000]"
+                  >
+                    All Categories
+                  </Link>
                   {categories.map(cat => (
                     <Link
                       key={cat._id}
-                      to={`/products?category=${encodeURIComponent(cat.slug)}`}
+                      to={`/products?category=${encodeURIComponent(cat._id)}`}
                       className="block border-b border-slate-100 px-6 py-3.5 text-base text-slate-700"
                     >
                       {cat.name}
                     </Link>
                   ))}
+                  {!categoriesLoading && categories.length === 0 && (
+                    <p className={`px-6 py-4 text-sm ${categoriesError ? 'text-red-700' : 'text-slate-500'}`}>
+                      {categoriesError ? 'Unable to load categories. Please try again later.' : 'No categories available yet.'}
+                    </p>
+                  )}
                 </>
               )}
             </div>

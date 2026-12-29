@@ -3,9 +3,26 @@ import { Link } from 'react-router-dom';
 import { FiMapPin, FiMail, FiPhone } from 'react-icons/fi';
 import { FaFacebookF, FaInstagram, FaTiktok } from 'react-icons/fa';
 import navbarLogoImg from '../assets/images/logo-afzal-bikerz.png';
+import { useCategories } from '../hooks/useCategories';
 
 const Footer = () => {
   const [email, setEmail] = useState('');
+  const { data: categoriesData } = useCategories();
+  const categories = categoriesData?.categories ?? [];
+
+  const categoryPath = (
+    matches: (normalizedName: string) => boolean,
+    searchFallback: string,
+  ) => {
+    const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const category = categories.find(({ name, slug }) =>
+      matches(normalize(`${name} ${slug}`)),
+    );
+
+    return category
+      ? `/products?category=${encodeURIComponent(category._id)}`
+      : `/products?search=${encodeURIComponent(searchFallback)}`;
+  };
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,11 +118,19 @@ const Footer = () => {
               <ul className="space-y-2.5">
                 {[
                   { label: 'Shop All', to: '/products' },
-                  { label: 'All collections', to: '/products' },
-                  { label: 'CG 125 Fancy Fuel Tanks', to: '/products' },
-                  { label: 'CD 70 Fancy Fuel Tanks', to: '/products' },
-                  { label: 'Search', to: '/products' },
-                  { label: 'Silencers', to: '/products' },
+                  { label: 'All collections', to: '/categories' },
+                  {
+                    label: 'CG 125 Fancy Fuel Tanks',
+                    to: categoryPath(name => name.includes('cg125') && name.includes('fueltank'), 'CG125 Fuel Tank'),
+                  },
+                  {
+                    label: 'CD 70 Fancy Fuel Tanks',
+                    to: categoryPath(name => name.includes('cd70') && name.includes('fueltank'), 'CD70 Fuel Tank'),
+                  },
+                  {
+                    label: 'Silencers',
+                    to: categoryPath(name => name.includes('silencer'), 'Silencer'),
+                  },
                   { label: 'Profile', to: '/profile' },
                 ].map(link => (
                   <li key={link.label}>

@@ -12,6 +12,7 @@ import {
 const ShippingPolicyPage: React.FC = () => {
   const contactEmail = "Afzalbikerzstore@gmail.com";
   const contactPhone = "+923048405899";
+  const additionalContactPhone = "+923700780090";
 
   const deliverySteps = [
     { icon: FiPackage, label: 'Order Placed', desc: 'Your order is confirmed and being prepared.' },
@@ -148,18 +149,22 @@ const ShippingPolicyPage: React.FC = () => {
                   <span className="text-slate-500 text-xs">{contactEmail}</span>
                 </div>
               </a>
-              <a
-                href={`tel:${contactPhone}`}
-                className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#cf531f]/40 hover:bg-orange-50/30 transition-all text-sm"
-              >
+              <div className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <span className="w-9 h-9 rounded-lg bg-[#cf531f]/10 text-[#cf531f] flex items-center justify-center shrink-0">
                   <FiPhone className="w-4 h-4" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <span className="block font-semibold text-slate-800">Call / WhatsApp</span>
-                  <span className="text-slate-500 text-xs">{contactPhone}</span>
+                  <div className="flex flex-col text-xs">
+                    <a href={`tel:${contactPhone}`} className="text-slate-500 hover:text-[#cf531f]">
+                      {contactPhone}
+                    </a>
+                    <a href={`tel:${additionalContactPhone}`} className="text-slate-500 hover:text-[#cf531f]">
+                      {additionalContactPhone}
+                    </a>
+                  </div>
                 </div>
-              </a>
+              </div>
             </div>
           </section>
 

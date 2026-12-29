@@ -52,7 +52,7 @@ const TopCollectionCard = ({ category }: { category: any }) => {
 
   return (
     <Link
-      to={`/products?category=${encodeURIComponent(category.slug)}`}
+      to={`/products?category=${encodeURIComponent(category._id)}`}
       className="group block"
     >
       <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#10354a] to-[#cf531f] shadow-md sm:rounded-2xl">

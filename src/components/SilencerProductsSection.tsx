@@ -49,7 +49,7 @@ const SilencerProductsSection = ({ category }: SilencerProductsSectionProps) => 
 
             <div className="mt-8 text-center">
               <Link
-                to={`/products?category=${encodeURIComponent(categorySlug)}`}
+                to={`/products?category=${encodeURIComponent(category?._id || categorySlug)}`}
                 className="inline-flex min-w-48 items-center justify-center rounded-md bg-[#b00000] px-8 py-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#920000]"
               >
                 View More

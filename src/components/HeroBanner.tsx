@@ -70,7 +70,7 @@ Bike Accessories`,
     productsPath: '/products?category=silencers',
     tagsTitle: 'Select Silencer Model:',
     tags: [
-      { label: 'Ahl3', path: '/products?search=Ahl3' },
+      { label: 'Sultan', path: '/products?search=Sultan' },
       { label: 'Whistler', path: '/products?search=Whistler' },
       { label: 'Badshah', path: '/products?search=Badshah' },
       { label: 'Beat', path: '/products?search=Beat' },
