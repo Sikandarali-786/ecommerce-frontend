@@ -5,10 +5,15 @@ import tankImg from '../assets/images/fueltank_banner.png';
 import rimsImg from '../assets/images/rimlight_banner.png';
 import silencersImg from '../assets/images/banner 4.jpeg';
 import decorationImg from '../assets/images/Untitled (1).png';
+import tankMobileImg from '../assets/images/Honda Motorcycle Parts in Red Neon.png';
+import accessoriesMobileImg from '../assets/images/Cinematic Automotive Accessories Showcase.png';
+import silencersMobileImg from '../assets/images/Chrome Exhaust in Red Smoke.png';
+import decorationMobileImg from '../assets/images/Honda Motorcycle Parts in Red Smoke.png';
 
 interface Slide {
   id: number;
   image: string;
+  mobileImage: string;
   badge: string;
   heading: string;
   subheading: string;
@@ -28,6 +33,7 @@ const slides: Slide[] = [
   {
     id: 1,
     image: tankImg,
+    mobileImage: tankMobileImg,
     badge: 'New Arrivals',
     heading: 'Premium Fuel Tanks',
     subheading: 'Top-quality CD70 & CG125 fuel tanks built for performance and durability.',
@@ -46,6 +52,7 @@ const slides: Slide[] = [
   {
     id: 2,
     image: rimsImg,
+    mobileImage: accessoriesMobileImg,
     badge: "Upgrade Your Ride",
     heading: `Premium Quality
 Bike Accessories`,
@@ -62,6 +69,7 @@ Bike Accessories`,
   {
     id: 3,
     image: silencersImg,
+    mobileImage: silencersMobileImg,
     badge: 'Hot Deals',
     heading: 'Performance Silencers',
     subheading: 'Enhance exhaust sound and performance with our premium silencer range.',
@@ -81,6 +89,7 @@ Bike Accessories`,
   {
     id: 4,
     image: decorationImg,
+    mobileImage: decorationMobileImg,
     badge: 'Trending Now',
     heading: 'Bike Decoration',
     subheading: 'Give your motorcycle a fresh look with our wide range of accessories.',
@@ -125,14 +134,17 @@ const HeroBanner = () => {
             aria-label={`View products related to ${s.heading.replace('\n', ' ')}`}
             className="absolute inset-0 block"
           >
-            <img
-              src={s.image}
-              alt=""
-              className="w-full h-full object-cover"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              decoding={i === 0 ? 'sync' : 'async'}
-              fetchPriority={i === 0 ? 'high' : 'low'}
-            />
+            <picture className="block h-full w-full">
+              <source media="(max-width: 767px)" srcSet={s.mobileImage} />
+              <img
+                src={s.image}
+                alt=""
+                className="w-full h-full object-cover"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding={i === 0 ? 'sync' : 'async'}
+                fetchPriority={i === 0 ? 'high' : 'low'}
+              />
+            </picture>
             {/* Gradient overlay */}
             <div className={`absolute inset-0 bg-linear-to-r ${s.overlayFrom} ${s.overlayTo}`} />
           </Link>

@@ -20,11 +20,11 @@ const FuelTankProductsSection = ({ category }: FuelTankProductsSectionProps) => 
     <section className="w-full bg-white px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto w-full">
         <div className="mb-8 flex items-center justify-center gap-3 text-center">
-          <span className="h-[2px] w-8 bg-slate-800 sm:w-10 lg:w-14" />
+          <span className="h-0.5 w-8 bg-slate-800 sm:w-10 lg:w-14" />
           <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl lg:text-[28px]">
             Best Selling Fuel Tanks
           </h2>
-          <span className="h-[2px] w-8 bg-slate-800 sm:w-10 lg:w-14" />
+          <span className="h-0.5 w-8 bg-slate-800 sm:w-10 lg:w-14" />
         </div>
 
         {isError ? (
