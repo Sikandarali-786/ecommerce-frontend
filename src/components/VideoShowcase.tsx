@@ -1,19 +1,9 @@
-import video1 from '../assets/video/WhatsApp Video 2026-08-01 at 11.41.09 PM.mp4';
-import video2 from '../assets/video/WhatsApp Video 2026-08-01 at 11.41.58 PM.mp4';
-import video3 from '../assets/video/WhatsApp Video 2026-08-01 at 11.43.20 PM.mp4';
-
 const videoItems = [
   {
-    src: video1,
+    src: 'https://res.cloudinary.com/ka81lo5n/video/upload/v1798676045/video-1.mp4',
   },
   {
-    src: video2,
-  },
-  {
-    src: video3,
-  },
-  {
-    src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/boat.mp4',
+    src: 'https://res.cloudinary.com/ka81lo5n/video/upload/v1798676178/video-2.mp4',
   },
 ];
 
