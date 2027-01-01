@@ -5,6 +5,12 @@ const videoItems = [
   {
     src: 'https://res.cloudinary.com/ka81lo5n/video/upload/v1798676178/video-2.mp4',
   },
+   {
+    src: 'https://res.cloudinary.com/ka81lo5n/video/upload/v1798792368/video-3.mp4',
+  },
+   {
+    src: 'https://res.cloudinary.com/ka81lo5n/video/upload/v1798792405/video-4.mp4',
+  },
 ];
 
 const VideoShowcase = () => {
