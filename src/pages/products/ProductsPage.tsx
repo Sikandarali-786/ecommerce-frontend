@@ -240,7 +240,7 @@ const ProductsPage = () => {
           ) : (
             <>
               <div className={filters.category
-                ? 'grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3 lg:grid-cols-5'
+                ? 'grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3 lg:grid-cols-4'
                 : 'grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:grid-cols-4'}
               >
                 {products.map((product: Product) => (
