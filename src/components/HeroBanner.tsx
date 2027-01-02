@@ -42,9 +42,9 @@ const slides: Slide[] = [
     productsPath: '/products?search=Fuel%20Tanks',
     tagsTitle: 'Select Tank Model:',
     tags: [
-      { label: 'Customize Fuel Tanks', path: '/products?search=Customize%20Fuel%20Tanks' },
-      { label: 'Genuine Fuel Tanks', path: '/products?search=Genuine%20Fuel%20Tanks' },
-      { label: 'Fancy Fuel Tanks', path: '/products?search=Fancy%20Fuel%20Tanks' },
+      { label: 'Fancy Customize Fuel Tanks', path: '/products?category=6b315bdcff9474b1ec2f2313' },
+      { label: 'CD 70 Fuel Tank', path: '/products?category=6b315c23ff9474b1ec2f2315' },
+      { label: 'CG 125 Fuel Tank', path: '/products?category=6b315bfbff9474b1ec2f2314' },
     ],
     overlayFrom: 'from-black/70',
     overlayTo: 'to-transparent',
@@ -152,78 +152,35 @@ const HeroBanner = () => {
       ))}
 
       {/* ── Content ───────────────────────────────────────────────────── */}
-      <div className="absolute inset-0 z-10 flex flex-col md:flex-row items-start md:items-center justify-between px-4 sm:px-5 md:px-12 lg:px-20 py-7 sm:py-8 md:py-0 gap-5 md:gap-6">
+      <div className="absolute inset-0 z-10 flex flex-col md:flex-row items-start md:items-center justify-between px-4 sm:px-5 md:px-12 lg:px-20 pt-24 sm:pt-28 md:pt-0 pb-7 md:pb-0 gap-5 md:gap-6">
         {/* Left Side Content */}
         <div
           key={`left-${current}`}
-          className="max-w-xl text-white flex flex-col items-start text-left pr-7 md:pr-0"
+          className="flex flex-col items-start text-left text-white max-w-[13rem] sm:max-w-xs md:max-w-sm"
           style={{ animation: 'slideUp 0.6s ease forwards' }}
         >
           {/* Badge */}
-          {/* <p className="mb-2.5 sm:mb-3 text-[10px] sm:text-sm font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-white">
-            <span className="mr-2 text-red-600">//</span>
+          <p className="mb-1.5 text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-white/80">
+            <span className="mr-1.5 text-red-500">//</span>
             {slide.badge}
-            <span className="ml-2 text-red-600">//</span>
-          </p> */}
+            <span className="ml-1.5 text-red-500">//</span>
+          </p>
 
           {/* Heading */}
-          {/* <h1 className="mb-3 sm:mb-5 text-[2rem] sm:text-4xl lg:text-6xl font-black uppercase italic leading-[0.92]">
-            {slide.heading.split("\n").map((line, index) => (
-              <span
-                key={index}
-                className={`block ${index % 2 === 0 ? "text-white" : "text-red-600"}`}
-              >
+          <h1 className="mb-2 text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black uppercase italic leading-tight">
+            {slide.heading.split('\n').map((line, i) => (
+              <span key={i} className={`block ${i % 2 === 0 ? 'text-white' : 'text-red-500'}`}>
                 {line}
               </span>
             ))}
-          </h1> */}
+          </h1>
 
-          {/* Features */}
-          {/* {slide.subheading && (
-            <div className="mb-4 sm:mb-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-base text-white/90 justify-start max-w-[19rem]">
-              {slide.subheading.split("|").map((item, index) => (
-                <span key={index}>
-                  {item.trim()}
-                </span>
-              ))}
-            </div>
-          )} */}
-
-          {/* Optional Box */}
-          {/* {slide.boxTitle && (
-            <div className="mb-6 max-w-sm rounded-xl border border-white/30 bg-black/40 p-4 backdrop-blur-sm">
-              <h3 className="text-xl font-bold uppercase">
-                {slide.boxTitle}
-              </h3>
-
-              {slide.boxSubtitle && (
-                <p className="mt-1 text-md italic text-red-500">
-                  {slide.boxSubtitle}
-                </p>
-              )}
-            </div>
-          )} */}
-
-          {/* Buttons */}
-          {/* <div className="flex w-full flex-wrap items-center gap-2.5 sm:gap-4 justify-start">
-            {slide.secondaryCta && (
-              <Link
-                to={slide.ctaPath}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/40 px-4 sm:px-6 py-2.5 sm:py-3 font-bold text-xs sm:text-sm uppercase text-white transition hover:border-red-500 hover:text-red-500"
-              >
-                {slide.secondaryCta}
-                <FiArrowRight size={16} />
-              </Link>
-            )}
-
-            <Link
-              to={slide.ctaPath}
-                  className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#10354a] to-[#cf531f] hover:opacity-90 text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg font-bold text-xs sm:text-sm transition-all hover:-translate-y-0.5 shadow-lg hover:shadow-xl"
-            >
-              {slide.cta}
-              <FiArrowRight size={16} />
-            </Link>
-          </div> */}
+          {/* Subheading */}
+          {slide.subheading && (
+            <p className="text-[10px] sm:text-xs md:text-sm text-white/75 leading-snug max-w-[11rem] sm:max-w-[16rem]">
+              {slide.subheading}
+            </p>
+          )}
         </div>
 
         {slide.tags && slide.tags.length > 0 && (
